@@ -81,6 +81,12 @@ build-frontend = { name = "pip", args = ["--no-build-isolation"] }
 build-verbosity = 1
 test-command = "python -c \"from netgen.csg import unit_cube; m = unit_cube.GenerateMesh(maxh=0.3); m.SecondOrder(); print(len(m.Elements3D()))\""
 
+[tool.cibuildwheel.windows]
+# The wheel carries its own DLLs (nglib.dll, ngcore.dll) and netgen/__init__.py
+# adds that folder with os.add_dll_directory, so delvewheel has nothing to
+# vendor (and cannot find nglib.dll inside the package).
+repair-wheel-command = ""
+
 [tool.cibuildwheel.macos]
 archs = ["universal2"]
 environment = { MACOSX_DEPLOYMENT_TARGET = "11.0", CMAKE_OSX_ARCHITECTURES = "arm64;x86_64" }
